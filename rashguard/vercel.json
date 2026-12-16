@@ -1,0 +1,5 @@
+{
+  "buildCommand": "node check.js",
+  "outputDirectory": ".",
+  "cleanUrls": true
+}
