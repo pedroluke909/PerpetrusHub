@@ -131,11 +131,20 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .price-box small{display:block;font-style:italic;font-size:clamp(19px,1.8vw,26px);margin-top:18px}
 .pick{grid-column:8/13}
 .pick h3{font-family:var(--disp);font-stretch:100%;font-weight:600;font-size:15px;margin-bottom:14px}
-.sizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));border-top:1.5px solid var(--bone);border-left:1.5px solid var(--bone);margin-bottom:22px}
+.sizes{display:grid;grid-template-columns:repeat(5,1fr);border-top:1.5px solid var(--bone);border-left:1.5px solid var(--bone);margin-bottom:22px}
 .sizes button{height:68px;border-right:1.5px solid var(--bone);border-bottom:1.5px solid var(--bone);font-family:var(--disp);font-stretch:62%;font-weight:900;font-size:30px;text-transform:uppercase;transition:background .4s var(--ease),color .4s var(--ease)}
 .sizes button:hover{background:rgba(232,224,207,.16)}
 .sizes button[aria-pressed=true]{background:var(--bone);color:var(--red)}
 .note{font-style:italic;font-size:16px;margin-top:16px}
+.medidas{margin-top:26px;border-top:1px solid rgba(232,224,207,.55);border-bottom:1px solid rgba(232,224,207,.55)}
+.medidas>button{padding:18px 0;font-size:22px}
+.medidas table{width:calc(100% + 14px);margin-left:-14px;border-collapse:collapse;margin-bottom:22px}
+.medidas caption{text-align:left;font-style:italic;font-size:15px;padding:0 0 10px 14px}
+.medidas th,.medidas td{text-align:left;padding:9px 0 9px 14px;border-top:1px solid rgba(232,224,207,.28);font-size:18px;font-weight:400}
+.medidas thead th{font-family:var(--disp);font-stretch:100%;font-weight:600;font-size:14px;border-top:0}
+.medidas tbody th{font-family:var(--disp);font-stretch:62%;font-weight:900;font-size:22px;text-transform:uppercase}
+.medidas tbody tr{transition:background .4s var(--ease)}
+.medidas tbody tr.on{background:var(--bone);color:var(--red)}
 
 /* ---------- dúvidas ---------- */
 .faq .grid{align-items:start}
@@ -314,6 +323,7 @@ footer{padding:30px var(--pad) 36px;display:flex;justify-content:space-between;g
       <div class="sizes" id="sizes" role="group" aria-labelledby="tam-lbl"></div>
       <a class="cta on-red block" id="wa" href="#" data-wa><span>Garantir a minha no WhatsApp</span></a>
       <p class="note">Você será atendido pelo Charles. Escolha o tamanho antes de clicar.</p>
+      <div class="q medidas"><button aria-expanded="false">Tabela de medidas<i></i></button><div class="a"><div><table><caption>Rashguard adulto. Medidas em centímetros.</caption><thead><tr><th scope="col">Tamanho</th><th scope="col">Largura</th><th scope="col">Altura</th></tr></thead><tbody><tr data-size="PP"><th scope="row">PP</th><td>36 cm</td><td>55 cm</td></tr><tr data-size="P"><th scope="row">P</th><td>39 cm</td><td>58 cm</td></tr><tr data-size="M"><th scope="row">M</th><td>42 cm</td><td>61 cm</td></tr><tr data-size="G"><th scope="row">G</th><td>44 cm</td><td>63 cm</td></tr><tr data-size="GG"><th scope="row">GG</th><td>47 cm</td><td>66 cm</td></tr><tr data-size="XG"><th scope="row">XG</th><td>49 cm</td><td>68 cm</td></tr><tr data-size="XXG"><th scope="row">XXG</th><td>52 cm</td><td>71 cm</td></tr><tr data-size="G1"><th scope="row">G1</th><td>54 cm</td><td>73 cm</td></tr><tr data-size="G2"><th scope="row">G2</th><td>56 cm</td><td>76 cm</td></tr><tr data-size="G3"><th scope="row">G3</th><td>58 cm</td><td>79 cm</td></tr></tbody></table></div></div></div>
     </div>
   </div>
 </section>
@@ -326,7 +336,7 @@ footer{padding:30px var(--pad) 36px;display:flex;justify-content:space-between;g
       <div class="q"><button aria-expanded="false">Quando recebo?<i></i></button><div class="a"><div><p>Entrega estimada em {{PRAZO_ENTREGA}} após o fim da pré-venda.</p></div></div></div>
       <div class="q"><button aria-expanded="false">Entregam em todo o Brasil?<i></i></button><div class="a"><div><p>Sim. O frete é calculado no atendimento pelo WhatsApp.</p></div></div></div>
       <div class="q"><button aria-expanded="false">Qual é a composição?<i></i></button><div class="a"><div><p>92% poliamida e 8% elastano, malha fria.</p></div></div></div>
-      <div class="q"><button aria-expanded="false">Como escolho o tamanho?<i></i></button><div class="a"><div><p>Tamanhos disponíveis: {{TAMANHOS}}. Na dúvida, chame no WhatsApp e o Charles ajuda.</p></div></div></div>
+      <div class="q"><button aria-expanded="false">Como escolho o tamanho?<i></i></button><div class="a"><div><p>Tamanhos disponíveis: PP, P, M, G, GG, XG, XXG, G1, G2, G3. Na dúvida, chame no WhatsApp e o Charles ajuda.</p></div></div></div>
     </div>
   </div>
 </section>
@@ -357,11 +367,11 @@ footer{padding:30px var(--pad) 36px;display:flex;justify-content:space-between;g
   var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* WhatsApp + tamanhos */
-  var sizes="{{TAMANHOS}}".split(",").map(function(s){return s.trim()}).filter(Boolean);
+  var sizes="PP, P, M, G, GG, XG, XXG, G1, G2, G3".split(",").map(function(s){return s.trim()}).filter(Boolean);
   var sel="",box=document.getElementById("sizes");
   sizes.forEach(function(s){
     var b=document.createElement("button");b.type="button";b.textContent=s;b.setAttribute("aria-pressed","false");
-    b.onclick=function(){sel=s;[].forEach.call(box.children,function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});wa()};
+    b.onclick=function(){sel=s;[].forEach.call(document.querySelectorAll(".medidas tbody tr"),function(r){r.classList.toggle("on",r.dataset.size===s)});[].forEach.call(box.children,function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});wa()};
     box.appendChild(b);
   });
   function wa(){
