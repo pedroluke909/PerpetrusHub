@@ -83,17 +83,27 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .mega .ln{padding:.04em 0 .2em;margin:-.04em 0 -.2em}
 .mega .ln>span{display:inline-block}
 
+/* ---------- foto de fundo de seção (quadro inteiro) ---------- */
+.has-bg{position:relative;overflow:hidden;isolation:isolate}
+.has-bg>.grid,.has-bg>.in-front{position:relative;z-index:2}
+.bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bg .pi{position:absolute;inset:-10% 0;will-change:transform}
+.bg img{width:100%;height:100%;object-fit:cover}
+.js .bg img{transform:scale(1.14);transition:transform 2.8s var(--ease)}
+.js .bg.in img{transform:none}
+.paper .bg img{opacity:.24;mix-blend-mode:multiply;filter:grayscale(1) contrast(1.05)}
+.luta .bg img{opacity:.6;object-position:50% 58%}
+.luta .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink2) 0%,rgba(29,25,23,.5) 45%,rgba(29,25,23,0) 100%)}
+
 /* ---------- peça (papel) ---------- */
 .paper{background:var(--bone);color:var(--ink)}
 .sec{padding:clamp(88px,13vw,190px) var(--pad)}
 .grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(16px,2vw,32px)}
-.peca-fig{grid-column:1/6;position:sticky;top:8vh;align-self:start}
-.peca-fig .reveal{aspect-ratio:4/5}
-.peca-fig figcaption{font-style:italic;font-size:16px;margin-top:14px;max-width:26em}
-.peca-txt{grid-column:7/13;padding-top:6vw}
-.statement{font-size:clamp(30px,3.7vw,58px);line-height:1.07;letter-spacing:-.012em;font-weight:400;margin-bottom:clamp(56px,7vw,110px)}
+.peca-txt{grid-column:1/13;display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(16px,2vw,32px);align-items:start}
+.peca-cap{grid-column:1/5;grid-row:2;font-style:italic;font-size:17px;max-width:24em;align-self:end}
+.statement{grid-column:1/10;grid-row:1;font-size:clamp(38px,5.6vw,92px);line-height:1.03;letter-spacing:-.018em;font-weight:400;margin-bottom:clamp(64px,9vw,150px)}
 .statement em{font-weight:300}
-.specs{border-top:1px solid rgba(18,15,14,.85)}
+.specs{grid-column:6/13;grid-row:2;border-top:1px solid rgba(18,15,14,.85)}
 .specs div{display:grid;grid-template-columns:minmax(120px,.4fr) 1fr;gap:16px;padding:20px 0;border-bottom:1px solid rgba(18,15,14,.25)}
 .specs dt{font-family:var(--disp);font-stretch:100%;font-weight:600;font-size:15px;padding-top:.4em}
 .specs dd{font-size:clamp(21px,1.9vw,28px);line-height:1.2}
@@ -101,9 +111,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* ---------- luta ---------- */
 .luta{position:relative;background:var(--ink2);overflow:hidden}
 .luta .grid{align-items:start}
-.luta h2{grid-column:1/11;grid-row:1;position:relative;z-index:3;font-size:clamp(64px,13.4vw,230px)}
-.luta-fig{grid-column:8/13;grid-row:1;margin-top:clamp(40px,10vw,170px);aspect-ratio:4/5;position:relative;z-index:1}
-.luta-fig .reveal{height:100%}
+.luta{min-height:min(112svh,1100px);display:flex;align-items:flex-end}
+.luta .grid{width:100%}
+.luta h2{grid-column:1/13;grid-row:1;font-size:clamp(64px,15vw,260px)}
 
 /* ---------- pré-venda (vermelho) ---------- */
 .red{background:var(--red);color:var(--bone)}
@@ -161,8 +171,7 @@ footer{padding:30px var(--pad) 36px;display:flex;justify-content:space-between;g
   body{font-size:18px}
   .hero-copy .lead{font-size:20px}
   .hero-buy small{flex-basis:100%}
-  .peca-fig{grid-column:1/6}.peca-txt{grid-column:6/13}
-  .luta-fig{grid-column:8/13}
+  .statement{grid-column:1/13}.specs{grid-column:3/13}.peca-cap{grid-column:1/13;grid-row:3;margin-top:28px}
   .pre-head h2{grid-column:1/13}.pre-head p{grid-column:1/9;padding-top:20px}
   .price-box{grid-column:1/13;margin-bottom:48px}.pick{grid-column:1/13}
   .faq h2{grid-column:1/13;position:static;margin-bottom:40px}.faq-list{grid-column:1/13}
@@ -187,13 +196,14 @@ footer{padding:30px var(--pad) 36px;display:flex;justify-content:space-between;g
   .hero-buy .cta{width:100%}
   .hero-buy small{text-align:center}
   .grid{display:block}
-  .peca-fig{position:static;margin-bottom:56px}
-  .peca-txt{padding-top:0}
-  .statement{font-size:31px;margin-bottom:56px}
+  .peca-txt{display:block}
+  .statement{font-size:42px;margin-bottom:56px}
+  .peca-cap{margin-top:28px}
   .specs div{grid-template-columns:1fr;gap:2px;padding:16px 0}
   .specs dd{font-size:22px}
-  .luta h2{font-size:21vw;margin-bottom:-12vw}
-  .luta-fig{margin:0 0 0 18vw}
+  .luta{min-height:92svh}
+  .luta h2{font-size:23vw}
+  .luta .bg::after{background:linear-gradient(0deg,var(--ink2) 0%,rgba(29,25,23,.5) 60%,rgba(29,25,23,.1) 100%)}
   .pre-head{display:block;margin-bottom:56px}
   .pre-head h2{font-size:25vw;margin-bottom:22px}
   .pre-head p{padding:0}
@@ -211,7 +221,7 @@ footer{padding:30px var(--pad) 36px;display:flex;justify-content:space-between;g
 
 @media (prefers-reduced-motion:reduce){
   *{transition-duration:.01ms!important;animation:none!important}
-  .js .ln>span,.js [data-fade],.js .reveal,.js .reveal img,.js .rule{transform:none!important;opacity:1!important;clip-path:none!important}
+  .js .ln>span,.js [data-fade],.js .reveal,.js .reveal img,.js .bg img,.js .rule{transform:none!important;opacity:1!important;clip-path:none!important}
   html{scroll-behavior:auto}
 }
 </style>
@@ -246,12 +256,9 @@ footer{padding:30px var(--pad) 36px;display:flex;justify-content:space-between;g
 </header>
 
 <!-- ================= A PEÇA ================= -->
-<section class="paper sec" id="peca">
+<section class="paper sec has-bg" id="peca">
+  <div class="bg" data-fade data-io aria-hidden="true"><div class="pi" data-par=".05"><img src="img/frente.jpg" alt="" loading="lazy"></div></div>
   <div class="grid">
-    <figure class="peca-fig" data-io>
-      <div class="reveal"><div class="pi" data-par=".05"><img src="img/frente.jpg" alt="Atleta usando a rashguard O Criador, vista da frente" loading="lazy"></div></div>
-      <figcaption data-fade data-io style="--d:.4s">Frente com as asas e a marca Jiu-Jitsu. Manga com o selo do ministério.</figcaption>
-    </figure>
     <div class="peca-txt">
       <p class="statement" data-io>
         <span class="ln"><span>Nas costas, a luta</span></span>
@@ -266,12 +273,14 @@ footer{padding:30px var(--pad) 36px;display:flex;justify-content:space-between;g
         <div data-fade style="--d:.4s"><dt>Disponibilidade</dt><dd>Exclusiva da loja O Criador</dd></div>
         <div data-fade style="--d:.5s"><dt>Entrega</dt><dd>Para todo o Brasil</dd></div>
       </dl>
+      <p class="peca-cap" data-fade data-io style="--d:.4s">Frente com as asas e a marca Jiu-Jitsu. Manga com o selo do ministério.</p>
     </div>
   </div>
 </section>
 
 <!-- ================= NA LUTA ================= -->
-<section class="luta sec">
+<section class="luta sec has-bg">
+  <div class="bg" data-fade data-io aria-hidden="true"><div class="pi" data-par=".07"><img src="img/luta.jpg" alt="" loading="lazy"></div></div>
   <div class="grid">
     <h2 class="d" data-io>
       <span class="ln"><span>Feita pra</span></span>
@@ -279,9 +288,6 @@ footer{padding:30px var(--pad) 36px;display:flex;justify-content:space-between;g
       <span class="ln" style="--d:.2s"><span>a luta de</span></span>
       <span class="ln" style="--d:.3s"><span>verdade.</span></span>
     </h2>
-    <div class="luta-fig" data-io>
-      <div class="reveal" style="--d:.2s"><div class="pi" data-par=".09"><img src="img/luta.jpg" alt="Atleta executando uma projeção usando a rashguard O Criador" loading="lazy"></div></div>
-    </div>
   </div>
 </section>
 
