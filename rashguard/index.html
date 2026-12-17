@@ -372,7 +372,7 @@ footer{padding:30px var(--pad) 36px;display:flex;justify-content:space-between;g
       <a class="cta on-red block" id="wa" href="#" data-wa><span>Garantir a minha no WhatsApp</span></a>
       <p class="note">Escolha o modelo e o tamanho antes de clicar. Ao entrar em contato, já diga seu nome, o tamanho que deseja, seu endereço, CPF e CEP para facilitar o atendimento.</p>
       <p class="note"><strong>Não aceitamos devolução.</strong></p>
-      <div class="q medidas"><button aria-expanded="false">Tabela de medidas<i></i></button><div class="a"><div><table><caption>Rashguard adulto. Medidas em centímetros.</caption><thead><tr><th scope="col">Tamanho</th><th scope="col">Largura</th><th scope="col">Altura</th></tr></thead><tbody><tr data-size="PP"><th scope="row">PP</th><td>36 cm</td><td>55 cm</td></tr><tr data-size="M"><th scope="row">M</th><td>42 cm</td><td>61 cm</td></tr><tr data-size="G"><th scope="row">G</th><td>44 cm</td><td>63 cm</td></tr><tr data-size="GG"><th scope="row">GG</th><td>47 cm</td><td>66 cm</td></tr><tr data-size="XG"><th scope="row">XG</th><td>49 cm</td><td>68 cm</td></tr><tr data-size="G1"><th scope="row">G1</th><td>54 cm</td><td>73 cm</td></tr><tr data-size="G2"><th scope="row">G2</th><td>56 cm</td><td>76 cm</td></tr><tr data-size="G3"><th scope="row">G3</th><td>58 cm</td><td>79 cm</td></tr></tbody></table></div></div></div>
+      <div class="q medidas"><button aria-expanded="false">Tabela de medidas<i></i></button><div class="a"><div><table><caption>Rashguard adulto. Medidas em centímetros.</caption><thead><tr><th scope="col">Tamanho</th><th scope="col">Largura</th><th scope="col">Altura</th></tr></thead><tbody><tr data-size="M"><th scope="row">M</th><td>42 cm</td><td>61 cm</td></tr><tr data-size="G"><th scope="row">G</th><td>44 cm</td><td>63 cm</td></tr><tr data-size="GG"><th scope="row">GG</th><td>47 cm</td><td>66 cm</td></tr><tr data-size="XG"><th scope="row">XG</th><td>49 cm</td><td>68 cm</td></tr><tr data-size="XXG"><th scope="row">XXG</th><td>52 cm</td><td>71 cm</td></tr></tbody></table></div></div></div>
     </div>
   </div>
 </section>
@@ -387,7 +387,7 @@ footer{padding:30px var(--pad) 36px;display:flex;justify-content:space-between;g
       <div class="q"><button aria-expanded="false">Qual é a composição?<i></i></button><div class="a"><div><p>92% poliéster e 8% elastano, malha fria, 155 g/m².</p></div></div></div>
       <div class="q"><button aria-expanded="false">Aceitam cartão?<i></i></button><div class="a"><div><p>Sim, com a taxa da maquininha.</p></div></div></div>
       <div class="q"><button aria-expanded="false">Posso devolver?<i></i></button><div class="a"><div><p>Não aceitamos devolução. Por isso, confira a tabela de medidas antes de escolher o tamanho.</p></div></div></div>
-      <div class="q"><button aria-expanded="false">Como escolho o tamanho?<i></i></button><div class="a"><div><p>Tamanhos disponíveis: PP, M, G, GG, XG, G1, G2, G3. Na dúvida, chame no WhatsApp e a gente ajuda.</p></div></div></div>
+      <div class="q"><button aria-expanded="false">Como escolho o tamanho?<i></i></button><div class="a"><div><p>Tamanhos disponíveis: M, G, GG, XG, XXG. Na dúvida, chame no WhatsApp e a gente ajuda.</p></div></div></div>
     </div>
   </div>
 </section>
@@ -418,7 +418,7 @@ footer{padding:30px var(--pad) 36px;display:flex;justify-content:space-between;g
   var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* WhatsApp + tamanhos */
-  var sizes="PP, M, G, GG, XG, G1, G2, G3".split(",").map(function(s){return s.trim()}).filter(Boolean);
+  var sizes="M, G, GG, XG, XXG".split(",").map(function(s){return s.trim()}).filter(Boolean);
   var sel="",model="",box=document.getElementById("sizes");
   sizes.forEach(function(s){
     var b=document.createElement("button");b.type="button";b.textContent=s;b.setAttribute("aria-pressed","false");
