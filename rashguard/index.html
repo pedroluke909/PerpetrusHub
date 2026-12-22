@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rashguard O Criador | Pré-venda | Loja O Criador</title>
-<meta name="description" content="Pré-venda da rashguard exclusiva da Loja O Criador. Apenas 25 unidades. Entrega para todo o Brasil, frete a calcular.">
-<meta property="og:title" content="Rashguard O Criador: pré-venda aberta">
-<meta property="og:description" content="Produto exclusivo da loja O Criador. Garanta a sua na pré-venda.">
+<title>Rashguard O Criador | Últimas unidades | Loja O Criador</title>
+<meta name="description" content="Últimas unidades da rashguard exclusiva da Loja O Criador. Restam 23 peças. Entrega para todo o Brasil, frete a calcular.">
+<meta property="og:title" content="Rashguard O Criador: Últimas unidades aberta">
+<meta property="og:description" content="Produto exclusivo da loja O Criador. Últimas unidades. Garanta a sua.">
 <meta property="og:image" content="img/banner.jpg">
 <meta name="theme-color" content="#120f0e">
 <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -133,11 +133,38 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .m-verm{grid-column:8/13;margin-top:clamp(40px,9vw,160px)}
 .m-verm h3{color:#ff5a4a}
 
+/* ---------- estoque ---------- */
+.stock{background:var(--bone);color:var(--ink)}
+.stock-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:clamp(40px,6vw,88px)}
+.stock h2{font-size:clamp(84px,17vw,290px)}
+.stock h2 em{font-style:normal;color:var(--red)}
+.stock-head p{max-width:14em;font-family:var(--hand);font-size:clamp(28px,2.6vw,40px);line-height:1.1}
+.stock .col{border-top:3px solid var(--ink);padding-top:18px}
+.stock .col+.col{margin-top:clamp(44px,5vw,72px)}
+.stock h3{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:8px;font-family:var(--hand);font-weight:400;font-size:clamp(44px,5vw,72px);line-height:1}
+.stock h3 b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(20px,2vw,28px)}
+.col-rosa h3 span{color:#c4105f}
+.col-vermelha h3 span{color:var(--red)}
+.stock ul{display:grid;grid-template-columns:repeat(5,1fr);list-style:none}
+.stock li+li{border-left:1px solid rgba(18,15,14,.25)}
+.stock li>*:not(span),.stock li.out{display:flex;flex-direction:column;align-items:center;text-decoration:none;padding:14px 2px 16px}
+.stock a{height:100%;transition:background .35s var(--ease),color .35s var(--ease)}
+.stock a:hover,.stock a:focus-visible{background:var(--ink);color:var(--bone)}
+.stock .z{font-family:var(--disp);font-stretch:100%;font-weight:700;font-size:clamp(15px,1.5vw,20px)}
+.stock .n{font-size:clamp(76px,12vw,200px);line-height:.95;padding-top:.08em}
+.stock .t{font-style:italic;font-size:clamp(13px,1.3vw,18px)}
+.stock li.out{opacity:.35}
+.stock li.out .n{text-decoration:line-through;text-decoration-thickness:4px}
+.stock a[aria-label$="resta 1"]{background:var(--red);color:var(--bone)}
+.hero-buy small b{font-weight:600}
+.sizes button em{display:block;font-family:var(--serif);font-stretch:100%;font-weight:400;font-style:italic;font-size:14px;line-height:1.1;text-transform:none}
+.sizes button:disabled{opacity:.35;cursor:not-allowed;background:none;text-decoration:line-through}
+
 /* ---------- pré-venda (vermelho) ---------- */
 .red{background:var(--red);color:var(--bone)}
 .pre-head{display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(16px,2vw,32px);align-items:end;margin-bottom:clamp(56px,7vw,100px)}
-.pre-head h2{grid-column:1/9;font-size:clamp(76px,17vw,300px)}
-.pre-head p{grid-column:9/13;font-size:clamp(20px,1.7vw,24px);line-height:1.3;padding-bottom:1.2vw}
+.pre-head h2{grid-column:1/-1;font-size:clamp(70px,17vw,300px)}
+.pre-head p{grid-column:1/6;margin-top:28px;font-size:clamp(20px,1.7vw,24px);line-height:1.3;padding-bottom:1.2vw}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);column-gap:clamp(16px,2vw,32px);margin-bottom:clamp(72px,9vw,140px)}
 .step .rule{margin-bottom:22px;opacity:.9}
 .step .n{font-family:var(--disp);font-stretch:62%;font-weight:900;font-size:clamp(70px,8vw,128px);line-height:.8;opacity:.38}
@@ -236,8 +263,8 @@ footer{padding:30px var(--pad) 36px;display:flex;justify-content:space-between;g
   .luta h2{font-size:23vw}
   .luta .bg::after{background:linear-gradient(0deg,var(--ink2) 0%,rgba(29,25,23,.5) 60%,rgba(29,25,23,.1) 100%)}
   .pre-head{display:block;margin-bottom:56px}
-  .pre-head h2{font-size:25vw;margin-bottom:22px}
-  .pre-head p{padding:0}
+  .pre-head h2{font-size:22vw;margin-bottom:22px}
+  .pre-head p{padding:0;margin:0}
   .steps{display:block;margin-bottom:72px}
   .step{margin-bottom:40px}
   .step .n{font-size:64px}
@@ -263,7 +290,7 @@ footer{padding:30px var(--pad) 36px;display:flex;justify-content:space-between;g
 <header class="hero" id="topo">
   <div class="bar">
     <img src="img/logo.png" alt="Loja O Criador" width="46" height="66">
-    <p data-fade style="--d:1.4s">Pré-venda aberta até 23/12</p>
+    <p data-fade style="--d:1.4s">Últimas 23 peças</p>
   </div>
 
   <div class="hero-art">
@@ -276,7 +303,7 @@ footer{padding:30px var(--pad) 36px;display:flex;justify-content:space-between;g
     <p class="lead" data-fade style="--d:1.1s">Produtos exclusivos e com mensagens que alcançam corações, com qualidade e durabilidade.</p>
     <div class="hero-buy" data-fade style="--d:1.3s">
       <a class="cta" href="#comprar" data-wa><span>Quero a minha</span></a>
-      <small>Pré-venda por R$ 180. Apenas 25 unidades.</small>
+      <small>R$ 180. <b>Restam só 23 peças.</b></small>
     </div>
   </div>
 
@@ -285,6 +312,16 @@ footer{padding:30px var(--pad) 36px;display:flex;justify-content:space-between;g
     <span class="mega d" id="mega"><span class="ln" data-hero style="--d:.45s"><span>Rashguard</span></span></span>
   </h1>
 </header>
+
+<!-- ================= ESTOQUE ================= -->
+<section class="stock sec" id="estoque">
+  <div class="stock-head">
+    <h2 class="d" data-io><span class="ln"><span>Restam</span></span><span class="ln" style="--d:.1s"><span><em>23</em> peças.</span></span></h2>
+    <p data-fade data-io style="--d:.3s">É o que sobrou. Toque no seu tamanho para reservar.</p>
+  </div>
+  <div class="col col-rosa" data-io><h3><span>Rosa</span><b data-fade>16 peças</b></h3><ul data-fade style="--d:.2s"><li><a href="#comprar" data-pick="Rosa|M" aria-label="Rosa M: restam 2"><span class="z">M</span><span class="n d">2</span><span class="t">restam</span></a></li><li><a href="#comprar" data-pick="Rosa|G" aria-label="Rosa G: restam 4"><span class="z">G</span><span class="n d">4</span><span class="t">restam</span></a></li><li><a href="#comprar" data-pick="Rosa|GG" aria-label="Rosa GG: restam 4"><span class="z">GG</span><span class="n d">4</span><span class="t">restam</span></a></li><li><a href="#comprar" data-pick="Rosa|XG" aria-label="Rosa XG: restam 3"><span class="z">XG</span><span class="n d">3</span><span class="t">restam</span></a></li><li><a href="#comprar" data-pick="Rosa|XXG" aria-label="Rosa XXG: restam 3"><span class="z">XXG</span><span class="n d">3</span><span class="t">restam</span></a></li></ul></div>
+  <div class="col col-vermelha" data-io><h3><span>Vermelha</span><b data-fade>7 peças</b></h3><ul data-fade style="--d:.2s"><li class="out"><span class="z">M</span><span class="n d">0</span><span class="t">esgotado</span></li><li><a href="#comprar" data-pick="Vermelha|G" aria-label="Vermelha G: resta 1"><span class="z">G</span><span class="n d">1</span><span class="t">última!</span></a></li><li><a href="#comprar" data-pick="Vermelha|GG" aria-label="Vermelha GG: restam 2"><span class="z">GG</span><span class="n d">2</span><span class="t">restam</span></a></li><li><a href="#comprar" data-pick="Vermelha|XG" aria-label="Vermelha XG: restam 2"><span class="z">XG</span><span class="n d">2</span><span class="t">restam</span></a></li><li><a href="#comprar" data-pick="Vermelha|XXG" aria-label="Vermelha XXG: restam 2"><span class="z">XXG</span><span class="n d">2</span><span class="t">restam</span></a></li></ul></div>
+</section>
 
 <!-- ================= A PEÇA ================= -->
 <section class="paper sec has-bg" id="peca">
@@ -302,7 +339,7 @@ footer{padding:30px var(--pad) 36px;display:flex;justify-content:space-between;g
         <div data-fade style="--d:.15s"><dt>Gramatura</dt><dd>155 g/m²</dd></div>
         <div data-fade style="--d:.2s"><dt>Tecido</dt><dd>Malha fria</dd></div>
         <div data-fade style="--d:.3s"><dt>Estampa</dt><dd>Frente, costas e manga</dd></div>
-        <div data-fade style="--d:.4s"><dt>Disponibilidade</dt><dd>Apenas 25 unidades, exclusiva da Loja O Criador</dd></div>
+        <div data-fade style="--d:.4s"><dt>Disponibilidade</dt><dd>Últimas 23 peças, exclusiva da Loja O Criador</dd></div>
         <div data-fade style="--d:.5s"><dt>Entrega</dt><dd>Todo o Brasil, por PAC ou Sedex, frete a calcular</dd></div>
       </dl>
       <p class="peca-cap" data-fade data-io style="--d:.4s">Frente com as asas e a marca Jiu-Jitsu. Manga com o selo O Criador.</p>
@@ -349,20 +386,20 @@ footer{padding:30px var(--pad) 36px;display:flex;justify-content:space-between;g
 <!-- ================= PRÉ-VENDA ================= -->
 <section class="red sec" id="comprar">
   <div class="pre-head">
-    <h2 class="d" data-io><span class="ln"><span>Pré-venda</span></span></h2>
-    <p data-fade data-io style="--d:.4s">Reserve pelo WhatsApp. São apenas 25 unidades e a produção começa quando a pré-venda fecha, em 23/12.</p>
+    <h2 class="d" data-io><span class="ln"><span>Últimas</span></span><span class="ln" style="--d:.1s"><span>unidades</span></span></h2>
+    <p data-fade data-io style="--d:.4s">Restam 23 peças: 16 rosas e 7 vermelhas. Reserve a sua pelo WhatsApp.</p>
   </div>
 
   <div class="steps" data-io>
     <div class="step"><div class="rule" style="--d:0s"></div><div class="n">1</div><h3>Reserve a sua</h3><p>Escolha o modelo e o tamanho e fale conosco pelo WhatsApp.</p></div>
-    <div class="step"><div class="rule" style="--d:.15s"></div><div class="n">2</div><h3>Produção</h3><p>A pré-venda encerra em 23/12 e a produção começa.</p></div>
+    <div class="step"><div class="rule" style="--d:.15s"></div><div class="n">2</div><h3>Confirme</h3><p>No atendimento, confirmamos a sua peça e calculamos o frete.</p></div>
     <div class="step"><div class="rule" style="--d:.3s"></div><div class="n">3</div><h3>Receba em casa</h3><p>O prazo depende do frete que você escolher, PAC ou Sedex, calculado para todo o Brasil.</p></div>
   </div>
 
   <div class="buy">
     <div class="price-box" data-io>
       <div class="price d"><span class="ln"><span>R$ 180</span></span></div>
-      <small data-fade style="--d:.5s">Apenas 25 unidades.<br>Frete a calcular. Aceitamos cartão, com a taxa da maquininha.</small>
+      <small data-fade style="--d:.5s">Restam 23 peças.<br>Frete a calcular. Aceitamos cartão, com a taxa da maquininha.</small>
     </div>
     <div class="pick" data-fade data-io style="--d:.3s">
       <h3 id="mod-lbl">Modelo</h3>
@@ -382,12 +419,12 @@ footer{padding:30px var(--pad) 36px;display:flex;justify-content:space-between;g
   <div class="grid">
     <h2 class="d" data-io><span class="ln"><span>Dúvidas</span></span></h2>
     <div class="faq-list">
-      <div class="q"><button aria-expanded="false">Quando recebo?<i></i></button><div class="a"><div><p>O prazo depende do frete que você escolher, PAC ou Sedex, e é calculado para todo o Brasil. A produção começa quando a pré-venda fecha, em 23/12.</p></div></div></div>
+      <div class="q"><button aria-expanded="false">Quando recebo?<i></i></button><div class="a"><div><p>O prazo depende do frete que você escolher, PAC ou Sedex, e é calculado para todo o Brasil.</p></div></div></div>
       <div class="q"><button aria-expanded="false">Entregam em todo o Brasil?<i></i></button><div class="a"><div><p>Sim. O frete fica a calcular e você escolhe entre PAC e Sedex no atendimento pelo WhatsApp.</p></div></div></div>
       <div class="q"><button aria-expanded="false">Qual é a composição?<i></i></button><div class="a"><div><p>92% poliéster e 8% elastano, malha fria, 155 g/m².</p></div></div></div>
       <div class="q"><button aria-expanded="false">Aceitam cartão?<i></i></button><div class="a"><div><p>Sim, com a taxa da maquininha.</p></div></div></div>
       <div class="q"><button aria-expanded="false">Posso devolver?<i></i></button><div class="a"><div><p>Não aceitamos devolução. Por isso, confira a tabela de medidas antes de escolher o tamanho.</p></div></div></div>
-      <div class="q"><button aria-expanded="false">Como escolho o tamanho?<i></i></button><div class="a"><div><p>Tamanhos disponíveis: M, G, GG, XG, XXG. Na dúvida, chame no WhatsApp e a gente ajuda.</p></div></div></div>
+      <div class="q"><button aria-expanded="false">Como escolho o tamanho?<i></i></button><div class="a"><div><p>Rosa: M, G, GG, XG e XXG. Vermelha: G, GG, XG e XXG. Na dúvida, chame no WhatsApp e a gente ajuda.</p></div></div></div>
     </div>
   </div>
 </section>
@@ -404,11 +441,11 @@ footer{padding:30px var(--pad) 36px;display:flex;justify-content:space-between;g
 
 <footer>
   <span>Loja O Criador</span>
-  <span>Pré-venda da rashguard. Produtos exclusivos.</span>
+  <span>Últimas unidades da rashguard. Produtos exclusivos.</span>
 </footer>
 
 <div class="sticky" id="sticky" aria-label="Comprar">
-  <p>Pré-venda<b>R$ 180</b></p>
+  <p>Restam 23<b>R$ 180</b></p>
   <a class="cta" href="#" data-wa><span>Quero a minha</span></a>
 </div>
 
@@ -418,15 +455,25 @@ footer{padding:30px var(--pad) 36px;display:flex;justify-content:space-between;g
   var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* WhatsApp + tamanhos */
-  var sizes="M, G, GG, XG, XXG".split(",").map(function(s){return s.trim()}).filter(Boolean);
-  var sel="",model="",box=document.getElementById("sizes");
-  sizes.forEach(function(s){
-    var b=document.createElement("button");b.type="button";b.textContent=s;b.setAttribute("aria-pressed","false");
-    b.onclick=function(){sel=s;[].forEach.call(document.querySelectorAll(".medidas tbody tr"),function(r){r.classList.toggle("on",r.dataset.size===s)});[].forEach.call(box.children,function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});wa()};
+  /* estoque: atualizar aqui e no painel "Restam" quando vender */
+  var STOCK={"Rosa":{"M":2,"G":4,"GG":4,"XG":3,"XXG":3},"Vermelha":{"G":1,"GG":2,"XG":2,"XXG":2}};
+  var sel="",model="",box=document.getElementById("sizes"),btns={};
+  "M,G,GG,XG,XXG".split(",").forEach(function(s){
+    var b=btns[s]=document.createElement("button");b.type="button";b.innerHTML=s+"<em></em>";b.setAttribute("aria-pressed","false");
+    b.onclick=function(){sel=s;paint();wa()};
     box.appendChild(b);
   });
+  function paint(){
+    Object.keys(btns).forEach(function(s){
+      var b=btns[s],q=model?(STOCK[model][s]||0):null;
+      b.disabled=q===0;
+      b.lastChild.textContent=q===null?"":q===0?"esgotado":q===1?"resta 1":"restam "+q;
+      b.setAttribute("aria-pressed",s===sel?"true":"false");
+    });
+    [].forEach.call(document.querySelectorAll(".medidas tbody tr"),function(r){r.classList.toggle("on",r.dataset.size===sel)});
+  }
   function wa(){
-    var t="Quero garantir a Rashguard O Criador na pré-venda.\n\nModelo: "+model+"\nTamanho: "+sel+"\nNome: \nEndereço: \nCPF: \nCEP: ";
+    var t="Quero garantir a Rashguard O Criador (últimas unidades).\n\nModelo: "+model+"\nTamanho: "+sel+"\nNome: \nEndereço: \nCPF: \nCEP: ";
     var u="https://wa.me/"+NUM+"?text="+encodeURIComponent(t);
     [].forEach.call(document.querySelectorAll("[data-wa]"),function(a){
       if(a.getAttribute("href")==="#comprar"){return}   /* botão do hero rola até a compra */
@@ -436,11 +483,14 @@ footer{padding:30px var(--pad) 36px;display:flex;justify-content:space-between;g
   /* modelo (vermelha ou rosa) */
   function setModel(m){
     model=m;
+    if(sel&&!STOCK[m][sel])sel="";
+    paint();
     [].forEach.call(document.querySelectorAll(".mods button"),function(x){x.setAttribute("aria-pressed",x.dataset.model===m?"true":"false")});
     wa();
   }
   [].forEach.call(document.querySelectorAll("[data-model]"),function(e){e.addEventListener("click",function(){setModel(e.dataset.model)})});
-  wa();
+  [].forEach.call(document.querySelectorAll("[data-pick]"),function(e){e.addEventListener("click",function(){var p=e.dataset.pick.split("|");sel=p[1];setModel(p[0])})});
+  paint();wa();
 
   /* título gigante ocupa exatamente a largura útil */
   var mega=document.getElementById("mega");
